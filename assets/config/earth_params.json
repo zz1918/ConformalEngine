@@ -1,0 +1,32 @@
+{
+  "planet": {
+    "name": "Earth_1520",
+    "radius_m": 6371000.0,
+    "omega_rad_s": 7.292115e-5,
+    "gravity_m_s2": 9.80665,
+    "grid_resolution_per_face": 256
+  },
+  "atmosphere": {
+    "dt_seconds": 180.0,
+    "solar_forcing_watts": 1361.0,
+    "axial_tilt_deg": 23.44,
+    "drag_coeff_land": 0.004,
+    "drag_coeff_ocean": 0.0012
+  },
+  "discovery_scenarios": [
+    {
+      "id": "magellan_strait",
+      "title": "Strait of Magellan Passage (1520)",
+      "start_lat_lon": [-52.3, -68.4],
+      "target_lat_lon": [-52.7, -74.8],
+      "initial_zoom": 4.5
+    },
+    {
+      "id": "cape_good_hope",
+      "title": "Rounding the Cape of Good Hope (1488)",
+      "start_lat_lon": [-33.9, 18.4],
+      "target_lat_lon": [-34.8, 20.0],
+      "initial_zoom": 3.8
+    }
+  ]
+}
