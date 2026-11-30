@@ -134,3 +134,9 @@
 #### Validation
 - Re-ran `ctest --test-dir build_native -C Release --output-on-failure`: all 4 native test suites passed (4/4).
 - Removed `build_native/` after validation.
+
+### Linux/GCC CI Compatibility Fixes
+- Added missing `#include <algorithm>` (`std::clamp`) in `tests/test_codec.cpp`.
+- Added missing `#include <exception>` (`std::exception`) in `tests/test_conformality.cpp`.
+- Re-ran native CMake build and `ctest --test-dir build_native -C Release --output-on-failure`: all 4 test suites (`ConformalityTests`, `CodecTests`, `AtmosphereTests`, `EngineAPITests`) passed (4/4).
+- Removed `build_native/` after validation.

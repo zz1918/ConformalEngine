@@ -2,6 +2,7 @@
 #include "codec/QuadtreeSDF.hpp"
 #include "codec/SphericalHarm.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdlib>
 #include <filesystem>
