@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conformal Earth Engine</title>
+    <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+    <canvas id="chart-canvas"></canvas>
+
+    <aside class="hud-panel">
+        <h1>CONFORMAL EARTH ENGINE</h1>
+        <div class="hud-row">
+            <span class="hud-label">Position</span>
+            <span id="hud-coords">--</span>
+        </div>
+        <div class="hud-row">
+            <span class="hud-label">Wind</span>
+            <span id="hud-wind">--</span>
+        </div>
+        <div class="hud-row">
+            <span class="hud-label">Surface</span>
+            <span id="hud-terrain">--</span>
+        </div>
+        <div class="hud-row">
+            <span class="hud-label">Ship</span>
+            <span id="hud-ship">--</span>
+        </div>
+        <div class="hud-row">
+            <span class="hud-label">Target</span>
+            <span id="hud-target">--</span>
+        </div>
+        <div class="hud-row">
+            <span class="hud-label">Chart Zoom</span>
+            <span id="hud-zoom">--</span>
+        </div>
+
+        <div class="hud-controls">
+            <select id="scenario-select" aria-label="Discovery Scenario"></select>
+            <div class="btn-row">
+                <button id="btn-play" type="button">Pause</button>
+                <button id="btn-step" type="button">Step +1</button>
+                <button id="btn-route" type="button">Route: Rhumb</button>
+            </div>
+            <label class="toggle">
+                <input id="toggle-wind" type="checkbox" checked />
+                Wind Streamlines
+            </label>
+            <label class="toggle">
+                <input id="toggle-contours" type="checkbox" checked />
+                Elevation Contours
+            </label>
+            <label class="toggle">
+                <input id="toggle-fog" type="checkbox" />
+                Fog of War
+            </label>
+            <label class="toggle">
+                <input id="toggle-follow" type="checkbox" checked />
+                Follow Ship
+            </label>
+        </div>
+
+        <div class="hud-hint">Drag: pan • Wheel: zoom • Q/E: rotate • Click: set waypoint</div>
+
+        <div id="status-text">Initializing...</div>
+    </aside>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>

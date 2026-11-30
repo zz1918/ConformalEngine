@@ -1,0 +1,56 @@
+name: Build Wasm & Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  native-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Configure Native Build
+        run: cmake -B build_native -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build Native Tests
+        run: cmake --build build_native --parallel
+
+      - name: Run CTest Suite
+        run: ctest --test-dir build_native --output-on-failure
+
+  build-and-deploy:
+    needs: native-tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Emscripten SDK
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 3.1.64
+
+      - name: Compile C++ Engine to WebAssembly
+        run: |
+          emcmake cmake -B build_wasm -DCMAKE_BUILD_TYPE=Release
+          cmake --build build_wasm --parallel
+
+      - name: Assemble Static Site Bundle
+        run: |
+          mkdir -p dist/js
+          cp -r web/* dist/
+          cp -r assets dist/assets
+          cp build_wasm/engine.js dist/js/engine.js
+          cp build_wasm/engine.wasm dist/js/engine.wasm
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
